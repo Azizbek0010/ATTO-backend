@@ -38,29 +38,26 @@ class AuthService {
     }
 
 
-    async register(email, password, fullName) {
+    async register(email, password, fullName, faceDescriptor, pinCode) {  // ✅ pinCode qo'shildi
+
         const existUser = await userModel.findOne({ email })
-
-        if (existUser) {
-            throw new Error(`Biz da bunaqa email ${email} odam bor`)
-        }
-
+        if (existUser) throw new Error(`Bu email ${email} allaqachon mavjud`)
+    
         let hashPassword = await bcrypt.hash(password, 10)
-
+        let hashPin = await bcrypt.hash(String(pinCode), 10)  // ✅ PIN hash qilinadi
+    
         let User = await userModel.create({
             email,
             fullName,
-            password: hashPassword
+            password: hashPassword,
+            faceDescriptor,
+            pinCode: hashPin  // ✅ saqlanadi
         })
-
+    
         const tokens = this.generateTokens({ id: User._id })
         await this.saveToken(User._id, tokens.refreshToken)
-
-        return {
-            User,
-            ...tokens
-        }
-
+    
+        return { User, ...tokens }
     }
 
     async login(email, password) {

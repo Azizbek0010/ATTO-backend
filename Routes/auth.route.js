@@ -3,7 +3,6 @@ let { body } = require("express-validator")
 const authController = require("../Controllers/authController")
 let router = express.Router()
 
-
 router.post(
   "/register",
   body("email")
@@ -20,6 +19,11 @@ router.post(
 )
 
 router.post("/login", authController.login)
+router.post("/face-login", authController.faceLogin)
+router.post("/verify-pin", authController.verifyPin)
+router.get("/me/:id", authController.getMe)
+
+
 
 
 module.exports = router

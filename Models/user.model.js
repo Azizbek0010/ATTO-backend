@@ -1,7 +1,7 @@
 const mongoose = require("mongoose")
 
 function generateCardNumber() {
-    let card = "2010"; 
+    let card = "2010";
     for (let i = 0; i < 11; i++) {
         card += Math.floor(Math.random() * 10)
     }
@@ -37,25 +37,27 @@ function generateExpiryDate() {
 }
 
 const UserSchema = new mongoose.Schema(
-{
-    email: { type: String, required: true, unique: true },
-    fullName: { type: String, required: true },
-    password: { type: String, required: true },
+    {
+        email: { type: String, required: true, unique: true },
+        fullName: { type: String, required: true },
+        password: { type: String, required: true },
+        faceDescriptor: { type: [Number] },
+        pinCode: { type: String, required: true },
 
-    balance: { type: Number, default: 0 },
+        balance: { type: Number, default: 0 },
 
-    cardNumber: {
-        type: String,
-        default: generateCardNumber,
-        unique: true
+        cardNumber: {
+            type: String,
+            default: generateCardNumber,
+            unique: true
+        },
+
+        expiryDate: {
+            type: String,
+            default: generateExpiryDate
+        }
     },
-
-    expiryDate: {
-        type: String,
-        default: generateExpiryDate
-    }
-},
-{ timestamps: true }
+    { timestamps: true }
 )
 
 module.exports = mongoose.model("User", UserSchema)
