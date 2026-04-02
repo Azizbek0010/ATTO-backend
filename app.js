@@ -20,7 +20,7 @@ let start = async () => {
     try {
         await mongoose.connect(process.env.MONGODB_URI)
         console.log("Connected to database")
-    app.listen(PORT, () => console.log(`Listening on - http://localhost:${PORT}`))
+    app.listen(PORT, '0.0.0.0' , () => console.log(`Listening on - http://localhost:${PORT}`))
     } catch (error) {
         console.log(`Error is DB ${error}`);
 
